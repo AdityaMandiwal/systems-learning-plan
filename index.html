@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Systems Mastery — 12-Week Learning Plan</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1c2129;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-dim: #1f3a5f;
+      --green: #3fb950;
+      --green-dim: #1a3a2a;
+      --orange: #d29922;
+      --orange-dim: #3d2e00;
+      --red: #f85149;
+      --purple: #bc8cff;
+      --purple-dim: #2d1f4e;
+      --cyan: #39d2c0;
+      --cyan-dim: #0f3a35;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+    }
+
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .layer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .layer-card:hover { border-color: var(--accent); }
+
+    .layer-card .num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .layer-card .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .l1 .num { color: var(--accent); }
+    .l2 .num { color: var(--green); }
+    .l3 .num { color: var(--orange); }
+    .l4 .num { color: var(--red); }
+    .l5 .num { color: var(--purple); }
+    .l6 .num { color: var(--cyan); }
+
+    .week-group {
+      margin-bottom: 3rem;
+    }
+
+    .week-group-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .week-group-header .phase-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .phase-net .phase-badge { background: var(--accent-dim); color: var(--accent); }
+    .phase-os .phase-badge { background: var(--green-dim); color: var(--green); }
+    .phase-db .phase-badge { background: var(--orange-dim); color: var(--orange); }
+    .phase-dist .phase-badge { background: #3a1520; color: var(--red); }
+    .phase-arch .phase-badge { background: var(--purple-dim); color: var(--purple); }
+    .phase-ops .phase-badge { background: var(--cyan-dim); color: var(--cyan); }
+
+    .week-group-header h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .week {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .week-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .week-header:hover { background: var(--surface-hover); }
+
+    .week-header .arrow {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+
+    .week.open .week-header .arrow { transform: rotate(90deg); }
+
+    .week-header .week-label {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .week-header .week-title {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    .week-header .hours {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .week-body {
+      display: none;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    .week.open .week-body { display: block; }
+
+    .day-block {
+      margin-bottom: 1.2rem;
+    }
+
+    .day-block:last-child { margin-bottom: 0; }
+
+    .day-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .task-list { list-style: none; }
+
+    .task-list li {
+      position: relative;
+      padding: 0.5rem 0 0.5rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .task-list li:last-child { border-bottom: none; }
+
+    .task-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.75rem;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--border);
+      border-radius: 3px;
+    }
+
+    .task-list li .src {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .src-book { background: var(--orange-dim); color: var(--orange); }
+    .src-hi { background: var(--accent-dim); color: var(--accent); }
+    .src-video { background: var(--purple-dim); color: var(--purple); }
+    .src-lab { background: var(--green-dim); color: var(--green); }
+    .src-read { background: var(--cyan-dim); color: var(--cyan); }
+    .src-free { background: #2a2a2a; color: #aaa; }
+
+    .task-list li .note {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      padding-left: 0;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .resources-section {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .resources-section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      transition: border-color 0.2s;
+    }
+
+    .resource-card:hover { border-color: var(--accent); }
+
+    .resource-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .resource-card .rc-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .resource-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item .src { margin-left: 0; }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 3px;
+      margin-top: 1rem;
+      overflow: hidden;
+    }
+
+    .progress-bar .fill {
+      height: 100%;
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 0 1rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      header h1 { font-size: 1.6rem; }
+      .meta-bar { gap: 1rem; }
+      .week-header { padding: 0.8rem 1rem; }
+      .week-body { padding: 0 1rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Systems Mastery</h1>
+  <p>A 12-week plan to understand how real systems work — from a single network packet to production incident response. Built for FDE preparation.</p>
+  <div class="meta-bar">
+    <div class="meta-item">📅 <strong>12 weeks</strong></div>
+    <div class="meta-item">⏱ <strong>~10 hrs/week</strong></div>
+    <div class="meta-item">📚 <strong>6 layers</strong></div>
+    <div class="meta-item">🧪 <strong>12 hands-on labs</strong></div>
+  </div>
+</header>
+
+<div class="overview">
+  <div class="layer-card l1"><span class="num">01</span><span class="label">Networking &amp; Requests</span></div>
+  <div class="layer-card l2"><span class="num">02</span><span class="label">OS &amp; Programs</span></div>
+  <div class="layer-card l3"><span class="num">03</span><span class="label">Data Storage</span></div>
+  <div class="layer-card l4"><span class="num">04</span><span class="label">Distributed Systems</span></div>
+  <div class="layer-card l5"><span class="num">05</span><span class="label">Architecture</span></div>
+  <div class="layer-card l6"><span class="num">06</span><span class="label">Operations</span></div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="src src-book">Book</span> Textbook chapter</div>
+  <div class="legend-item"><span class="src src-hi">HI</span> Hello Interview premium</div>
+  <div class="legend-item"><span class="src src-video">Video</span> Lecture / YouTube</div>
+  <div class="legend-item"><span class="src src-lab">Lab</span> Hands-on experiment</div>
+  <div class="legend-item"><span class="src src-read">Read</span> Article / postmortem</div>
+  <div class="legend-item"><span class="src src-free">Free</span> Free online resource</div>
+</div>
+
+<!-- ================= PHASE 1: NETWORKING ================= -->
+<div class="week-group phase-net">
+  <div class="week-group-header">
+    <span class="phase-badge">Layer 1</span>
+    <h2>How a Request Travels — Networking</h2>
+  </div>
+
+  <div class="week open">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 1</span>
+      <span class="week-title">DNS, TCP/IP, TLS, and HTTP</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (6 hrs)</div>
+        <ul class="task-list">
+          <li><a href="https://book.systemsapproach.org/">Computer Networks: A Systems Approach</a> — Ch 1 (Foundation) and Ch 5 (End-to-End Protocols: TCP/UDP) <span class="src src-free">Free</span>
+            <span class="note">Read for the mental model: how packets actually move, three-way handshake, congestion control.</span>
+          </li>
+          <li><a href="https://www.hellointerview.com/learn/courses/system-design">Hello Interview — Networking Essentials</a> (video + guide, ~125 min) <span class="src src-hi">HI</span>
+            <span class="note">Covers HTTP, WebSockets, SSE, gRPC, and when to pick each. Watch this after the textbook for interview framing.</span>
+          </li>
+          <li>Hello Interview — Networking Essentials Quiz <span class="src src-hi">HI</span></li>
+          <li>Read: <a href="https://howdns.works/">How DNS Works</a> (illustrated guide) <span class="src src-free">Free</span></li>
+          <li>Read: <a href="https://tls13.xargs.org/">The Illustrated TLS 1.3 Connection</a> <span class="src src-free">Free</span>
+            <span class="note">Step-by-step walkthrough of every byte in a TLS handshake.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Lab (3 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 1 — Trace a request end to end.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Pick any website. Run <code>dig</code> for DNS, <code>curl -v</code> to see the TLS handshake and HTTP headers, and <code>tcpdump</code> or Wireshark to watch packets. Write down each hop, the time it takes, and what would break if that hop failed.</span>
+          </li>
+          <li><strong>Lab 2 — Simulate a slow network.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Use <code>tc netem</code> (Linux) or Clumsy (macOS) to add 500ms latency. Load a web page and measure the difference. Identify which phase (DNS, TLS, TTFB) got slower.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (1 hr)</div>
+        <ul class="task-list">
+          <li>Read: <a href="https://blog.cloudflare.com/tag/outage/">Cloudflare outage reports</a> — pick one recent DNS or BGP incident <span class="src src-read">Read</span>
+            <span class="note">Note: what failed, why it cascaded, how they detected and fixed it.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 2</span>
+      <span class="week-title">Load balancers, APIs, and what breaks</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (6 hrs)</div>
+        <ul class="task-list">
+          <li>Computer Networks: A Systems Approach — Ch 9 (Applications) <span class="src src-free">Free</span></li>
+          <li>Hello Interview — API Design (video + guide, ~50 min) <span class="src src-hi">HI</span>
+            <span class="note">REST, pagination, versioning, and common mistakes. This maps directly to the networking layer.</span>
+          </li>
+          <li>Hello Interview — API Design Quiz <span class="src src-hi">HI</span></li>
+          <li>Read: <a href="https://samwho.dev/load-balancing/">Load Balancing</a> by Sam Rose (interactive visual guide) <span class="src src-free">Free</span></li>
+          <li>Read: <a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns">HI — Pushing Realtime Updates pattern</a> <span class="src src-hi">HI</span>
+            <span class="note">Polling vs SSE vs WebSockets — when each makes sense.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Lab (3 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 3 — Build a small API with a reverse proxy.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Run two FastAPI instances behind Nginx. Use <code>curl</code> to watch round-robin. Kill one instance and observe what Nginx does. Add health checks and retry.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (1 hr)</div>
+        <ul class="task-list">
+          <li>Read: a GitHub or Cloudflare incident involving load balancer misconfiguration <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PHASE 2: OS ================= -->
+<div class="week-group phase-os">
+  <div class="week-group-header">
+    <span class="phase-badge">Layer 2</span>
+    <h2>How Computers Run Programs — OS Fundamentals</h2>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 3</span>
+      <span class="week-title">Processes, threads, memory, and I/O</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (7 hrs)</div>
+        <ul class="task-list">
+          <li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">OSTEP</a> — Part 1: Virtualization (Ch 4–6: Processes, Ch 13–16: Memory) <span class="src src-free">Free</span>
+            <span class="note">Read the dialogue chapters, they're short. Focus on: what a process is, virtual memory, and why things page-fault.</span>
+          </li>
+          <li>OSTEP — Part 2: Concurrency (Ch 26–28: Threads, Locks, Condition Variables) <span class="src src-free">Free</span>
+            <span class="note">This explains race conditions, deadlocks, and why multi-threaded servers are tricky.</span>
+          </li>
+          <li>OSTEP — Part 3: Persistence (Ch 36–39: I/O Devices, File Systems) <span class="src src-free">Free</span>
+            <span class="note">How data gets from memory to disk. This matters for understanding database performance.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Lab (2.5 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 4 — Process and thread experiments.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Write a Python script that spawns 10 threads and 10 processes. Measure wall-clock time for a CPU-bound task (Fibonacci) and an I/O-bound task (HTTP requests). Explain why threads win for I/O but not CPU in Python.</span>
+          </li>
+          <li><strong>Lab 5 — Watch memory under pressure.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Run <code>top</code> / <code>htop</code> and <code>vmstat</code> while allocating large arrays in a script. Watch RSS grow, observe swap, and see what happens when you exceed physical memory.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (0.5 hr)</div>
+        <ul class="task-list">
+          <li>Read: an OOM-kill incident report (search "OOM kill postmortem" on any company blog) <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PHASE 3: DATA STORAGE ================= -->
+<div class="week-group phase-db">
+  <div class="week-group-header">
+    <span class="phase-badge">Layer 3</span>
+    <h2>Data Storage — Databases, Indexes, and Transactions</h2>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 4</span>
+      <span class="week-title">Data models, storage engines, and indexing</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (6 hrs)</div>
+        <ul class="task-list">
+          <li><strong>DDIA</strong> — Ch 2: Data Models and Query Languages <span class="src src-book">Book</span>
+            <span class="note">Relational vs document vs graph. When to pick each.</span>
+          </li>
+          <li><strong>DDIA</strong> — Ch 3: Storage and Retrieval <span class="src src-book">Book</span>
+            <span class="note">The most important chapter for understanding databases. Covers B-trees, LSM-trees, SSTables, and why writes and reads have different costs.</span>
+          </li>
+          <li>Hello Interview — Data Modeling (video + guide, ~45 min) <span class="src src-hi">HI</span></li>
+          <li>Hello Interview — Data Modeling Quiz <span class="src src-hi">HI</span></li>
+          <li>Hello Interview — Database Indexing (video + guide, ~45 min) <span class="src src-hi">HI</span></li>
+          <li>Hello Interview — Database Indexing Quiz <span class="src src-hi">HI</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Lab (3.5 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 6 — Make a database slow, then fix it.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Load 1M rows into Postgres. Run a query without an index, run <code>EXPLAIN ANALYZE</code>. Add a B-tree index, run again. Try a bad join. Write down the before/after timings and what changed.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (0.5 hr)</div>
+        <ul class="task-list">
+          <li>Read: a database migration or slow-query incident report <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 5</span>
+      <span class="week-title">Transactions, isolation, and replication</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (6 hrs)</div>
+        <ul class="task-list">
+          <li><strong>DDIA</strong> — Ch 5: Replication <span class="src src-book">Book</span>
+            <span class="note">Leader-follower, multi-leader, leaderless. How data stays consistent across copies.</span>
+          </li>
+          <li><strong>DDIA</strong> — Ch 7: Transactions <span class="src src-book">Book</span>
+            <span class="note">ACID, isolation levels (read committed, snapshot, serializable), and when dirty reads or phantom reads bite you.</span>
+          </li>
+          <li>Hello Interview — CAP Theorem (video + guide, ~20 min) <span class="src src-hi">HI</span></li>
+          <li>Hello Interview — CAP Theorem Quiz <span class="src src-hi">HI</span></li>
+          <li><strong>Database Internals</strong> by Alex Petrov — Ch 1–3 (optional deep dive on storage engines) <span class="src src-book">Book</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Lab (3.5 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 7 — See isolation levels in action.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Open two Postgres sessions. Set one to READ COMMITTED and the other to SERIALIZABLE. Run concurrent updates to the same row. Observe dirty reads, lost updates, and serialization failures. Document what each level prevents.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (0.5 hr)</div>
+        <ul class="task-list">
+          <li>Read: a replication-lag incident (GitHub's MySQL replication issues are well-documented) <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 6</span>
+      <span class="week-title">Caching, sharding, and partitioning</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (5 hrs)</div>
+        <ul class="task-list">
+          <li><strong>DDIA</strong> — Ch 6: Partitioning <span class="src src-book">Book</span>
+            <span class="note">Hash partitioning, range partitioning, secondary indexes, and rebalancing.</span>
+          </li>
+          <li>Hello Interview — Caching (video + guide, ~45 min) <span class="src src-hi">HI</span></li>
+          <li>Hello Interview — Caching Quiz <span class="src src-hi">HI</span></li>
+          <li>Hello Interview — Sharding (video + guide, ~50 min) <span class="src src-hi">HI</span></li>
+          <li>Hello Interview — Sharding Quiz <span class="src src-hi">HI</span></li>
+          <li>Hello Interview — Consistent Hashing (video + guide, ~15 min) <span class="src src-hi">HI</span></li>
+          <li>Hello Interview — Consistent Hashing Quiz <span class="src src-hi">HI</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Lab (4 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 8 — Build a cache-aside pattern.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Set up Redis + Postgres with a FastAPI app. Implement cache-aside: check Redis, miss → query Postgres → write to Redis with TTL. Measure response time with and without cache. Simulate a cache stampede by flushing Redis under load.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (1 hr)</div>
+        <ul class="task-list">
+          <li>Read: a Redis or caching-related incident <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PHASE 4: DISTRIBUTED SYSTEMS ================= -->
+<div class="week-group phase-dist">
+  <div class="week-group-header">
+    <span class="phase-badge">Layer 4</span>
+    <h2>Distributed Systems — Consensus, Failure, and Queues</h2>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 7</span>
+      <span class="week-title">Consistency, consensus, and fault tolerance</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (7 hrs)</div>
+        <ul class="task-list">
+          <li><strong>DDIA</strong> — Ch 8: The Trouble with Distributed Systems <span class="src src-book">Book</span>
+            <span class="note">Unreliable networks, unreliable clocks, and the impossibility results. The most eye-opening chapter.</span>
+          </li>
+          <li><strong>DDIA</strong> — Ch 9: Consistency and Consensus <span class="src src-book">Book</span>
+            <span class="note">Linearizability, ordering, Paxos, Raft, and two-phase commit.</span>
+          </li>
+          <li><a href="https://www.youtube.com/watch?v=cQP8WApzIQQ&list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB">MIT 6.824</a> — Lectures 1–4 (Introduction, RPC, GFS, Raft) <span class="src src-video">Video</span>
+            <span class="note">Robert Morris's lectures are the gold standard. Watch at 1.5x, pause to think.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Lab (2.5 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 9 — Break a distributed system.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Run 3 services with Docker Compose. Use <a href="https://github.com/Shopify/toxiproxy">Toxiproxy</a> to inject latency, drop connections, and simulate partitions. Watch retries cascade. Add timeouts and circuit breakers, then repeat.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (0.5 hr)</div>
+        <ul class="task-list">
+          <li>Read: an AWS or Azure region-level outage report <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 8</span>
+      <span class="week-title">Queues, retries, idempotency, and streaming</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (5 hrs)</div>
+        <ul class="task-list">
+          <li><strong>DDIA</strong> — Ch 11: Stream Processing <span class="src src-book">Book</span>
+            <span class="note">Event logs, Kafka, change data capture, and stream joins.</span>
+          </li>
+          <li>MIT 6.824 — Lectures 5–8 (Zookeeper, Fault Tolerance, Spanner) <span class="src src-video">Video</span></li>
+          <li>Hello Interview — Multi-step Processes (video + guide, ~45 min) <span class="src src-hi">HI</span>
+            <span class="note">Covers sagas, compensating transactions, and job queues — real patterns for real outages.</span>
+          </li>
+          <li>Hello Interview — Multi-step Processes Quiz <span class="src src-hi">HI</span></li>
+          <li>HI Pattern — <a href="https://www.hellointerview.com/learn/system-design/in-a-hurry/patterns">Managing Long-Running Tasks</a> <span class="src src-hi">HI</span>
+            <span class="note">Job queues, workers, dead-letter queues, retries. When NOT to use a queue.</span>
+          </li>
+          <li>HI Pattern — Dealing with Contention <span class="src src-hi">HI</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Lab (4 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 10 — Build an idempotent job queue.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Use Redis or RabbitMQ as a queue. Write a producer that submits payment-like jobs with idempotency keys. Write a consumer that processes each job exactly once (using a dedup table in Postgres). Kill the consumer mid-job and verify it retries correctly without double-processing.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (1 hr)</div>
+        <ul class="task-list">
+          <li>Read: a Kafka or queue-related incident (Uber, LinkedIn, and Confluent publish these) <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PHASE 5: ARCHITECTURE ================= -->
+<div class="week-group phase-arch">
+  <div class="week-group-header">
+    <span class="phase-badge">Layer 5</span>
+    <h2>Architecture and Trade-offs</h2>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 9</span>
+      <span class="week-title">Batch vs streaming, encoding, and integration</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (5 hrs)</div>
+        <ul class="task-list">
+          <li><strong>DDIA</strong> — Ch 4: Encoding and Evolution <span class="src src-book">Book</span>
+            <span class="note">Schema evolution, backward/forward compatibility. Critical for services that talk to each other.</span>
+          </li>
+          <li><strong>DDIA</strong> — Ch 10: Batch Processing <span class="src src-book">Book</span>
+            <span class="note">MapReduce, dataflow engines, and when batch is the right answer.</span>
+          </li>
+          <li><strong>DDIA</strong> — Ch 12: The Future of Data Systems <span class="src src-book">Book</span></li>
+          <li>Hello Interview — Numbers to Know + Quiz <span class="src src-hi">HI</span>
+            <span class="note">Latency numbers, throughput estimates, and back-of-envelope math for capacity planning.</span>
+          </li>
+          <li>HI — Common Patterns overview <span class="src src-hi">HI</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Practice (4.5 hrs)</div>
+        <ul class="task-list">
+          <li>HI Guided Practice — <strong>Notification System</strong> (~40 min) <span class="src src-hi">HI</span>
+            <span class="note">Your first full design. Focus on structuring your answer, not perfection.</span>
+          </li>
+          <li>HI Guided Practice — <strong>Payment System</strong> (~45 min) <span class="src src-hi">HI</span>
+            <span class="note">Idempotency, multi-step processes, and consistency trade-offs in one design.</span>
+          </li>
+          <li>HI Guided Practice — <strong>Yelp</strong> (~40 min) <span class="src src-hi">HI</span>
+            <span class="note">Proximity search, Elasticsearch, and read-heavy patterns.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (0.5 hr)</div>
+        <ul class="task-list">
+          <li>Read: a data pipeline failure or ETL incident <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 10</span>
+      <span class="week-title">System design practice and design docs</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (3 hrs)</div>
+        <ul class="task-list">
+          <li>HI — Proximity Search + Elasticsearch written lessons <span class="src src-hi">HI</span></li>
+          <li>Read: <a href="https://www.designgurus.io/blog/monolith-vs-microservices">Monolith vs Microservices</a> — when monoliths win <span class="src src-free">Free</span></li>
+          <li>Read: Google's <a href="https://www.industrialempathy.com/posts/design-docs-at-google/">Design Docs at Google</a> <span class="src src-free">Free</span>
+            <span class="note">Learn the structure: context, goals, non-goals, design, alternatives considered.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Practice (6 hrs)</div>
+        <ul class="task-list">
+          <li>HI Guided Practice — <strong>Uber</strong> (~40 min) <span class="src src-hi">HI</span></li>
+          <li>HI — remaining Guided Practice problems (do 2–3 more) <span class="src src-hi">HI</span></li>
+          <li><strong>Write your first design doc.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Pick a system you use daily (Slack, Spotify, your company's ingest pipeline). Write a 2-page design doc: components, data flow, failure modes, and what you'd change. This is the FDE deliverable format.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (1 hr)</div>
+        <ul class="task-list">
+          <li>Read: a migration-gone-wrong or architecture incident <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PHASE 6: OPERATIONS ================= -->
+<div class="week-group phase-ops">
+  <div class="week-group-header">
+    <span class="phase-badge">Layer 6</span>
+    <h2>Operations — Observability, SLOs, and Incidents</h2>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 11</span>
+      <span class="week-title">Metrics, logs, tracing, and SLOs</span>
+      <span class="hours">~10 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Study (5 hrs)</div>
+        <ul class="task-list">
+          <li><a href="https://sre.google/sre-book/table-of-contents/">Google SRE Book</a> — Ch 1–4 (Introduction, SLOs, Eliminating Toil, Monitoring) <span class="src src-free">Free</span>
+            <span class="note">The mental model for reliability: SLIs define what matters, SLOs define how much, error budgets define when to stop shipping.</span>
+          </li>
+          <li>Google SRE Book — Ch 6 (Monitoring Distributed Systems) <span class="src src-free">Free</span></li>
+          <li>Google SRE Book — Ch 11 (Being On-Call) <span class="src src-free">Free</span></li>
+          <li>Read: <a href="https://opentelemetry.io/docs/concepts/">OpenTelemetry Concepts</a> — traces, metrics, logs <span class="src src-free">Free</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Lab (4 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 11 — Instrument an app with observability.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Take the FastAPI app from Lab 3 or Lab 8. Add Prometheus metrics (request count, latency histogram, error rate). Add structured JSON logging. Set up Grafana and build a dashboard with RED metrics (Rate, Errors, Duration). Define an SLO: "99% of requests under 200ms" and create an alert.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Weekly Postmortem (1 hr)</div>
+        <ul class="task-list">
+          <li>Read: 2 postmortems of your choice. For each, write one sentence on: (1) the trigger, (2) why it escalated, (3) how it was detected, (4) the fix, (5) what would prevent it. <span class="src src-read">Read</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="week">
+    <div class="week-header">
+      <span class="arrow">▶</span>
+      <span class="week-label">Week 12</span>
+      <span class="week-title">Capstone — build, break, observe, document</span>
+      <span class="hours">~12 hrs</span>
+    </div>
+    <div class="week-body">
+      <div class="day-block">
+        <div class="day-label">Capstone Project (10 hrs)</div>
+        <ul class="task-list">
+          <li><strong>Lab 12 — End-to-end system.</strong> <span class="src src-lab">Lab</span>
+            <span class="note">Build one system that uses everything you learned. Suggested project: a URL shortener or a simple notification service.</span>
+          </li>
+          <li>Components: API (FastAPI) → Postgres with indexes → Redis cache → job queue for async tasks → two worker services → Nginx load balancer → Prometheus + Grafana for observability
+            <span class="note">Deploy with Docker Compose. Use the design doc format from Week 10.</span>
+          </li>
+          <li>Break it on purpose: inject latency, kill a worker, fill the queue, let the cache expire under load. Document each failure and how the system behaved.
+          </li>
+          <li>Write a final design doc with an architecture diagram, failure modes, SLOs, and trade-offs.
+          </li>
+          <li>Push to GitHub with a clear README and the design doc.
+          </li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-label">Review and Reflect (2 hrs)</div>
+        <ul class="task-list">
+          <li>HI — do 1 Live Practice mock interview (included with premium) <span class="src src-hi">HI</span>
+            <span class="note">Use this to test whether you can explain your capstone's architecture and trade-offs out loud under time pressure.</span>
+          </li>
+          <li>Re-read your Week 1 lab notes. Notice how much more you understand now. Write down 3 things you'd investigate next.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RESOURCES ================= -->
+<div class="resources-section">
+  <h2>📚 All Resources</h2>
+  <div class="resource-grid">
+    <div class="resource-card">
+      <h3>Designing Data-Intensive Applications</h3>
+      <div class="rc-meta">Martin Kleppmann · Book · Covers Layers 3–5</div>
+      <p>The single most important resource. Covers storage engines, replication, transactions, distributed systems, batch and stream processing.</p>
+    </div>
+    <div class="resource-card">
+      <h3>Operating Systems: Three Easy Pieces</h3>
+      <div class="rc-meta">Arpaci-Dusseau · <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/">Free online</a> · Covers Layer 2</div>
+      <p>Processes, threads, memory, concurrency, and file systems. The clearest OS textbook available.</p>
+    </div>
+    <div class="resource-card">
+      <h3>Computer Networks: A Systems Approach</h3>
+      <div class="rc-meta">Peterson &amp; Davie · <a href="https://book.systemsapproach.org/">Free online</a> · Covers Layer 1</div>
+      <p>How packets travel from your machine to a server and back. TCP, UDP, routing, and DNS.</p>
+    </div>
+    <div class="resource-card">
+      <h3>MIT 6.824 Distributed Systems</h3>
+      <div class="rc-meta"><a href="https://www.youtube.com/watch?v=cQP8WApzIQQ&list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB">Free on YouTube</a> · Covers Layer 4</div>
+      <p>Robert Morris's graduate course. GFS, Raft, Zookeeper, Spanner. The best distributed systems lectures.</p>
+    </div>
+    <div class="resource-card">
+      <h3>Database Internals</h3>
+      <div class="rc-meta">Alex Petrov · Book · Covers Layer 3 (deep)</div>
+      <p>How storage engines and distributed database internals work. Optional but valuable for depth.</p>
+    </div>
+    <div class="resource-card">
+      <h3>Google SRE Book</h3>
+      <div class="rc-meta"><a href="https://sre.google/sre-book/table-of-contents/">Free online</a> · Covers Layer 6</div>
+      <p>SLOs, monitoring, incident response, on-call, and capacity planning. The standard reference for operations.</p>
+    </div>
+    <div class="resource-card">
+      <h3>Hello Interview (Premium)</h3>
+      <div class="rc-meta"><a href="https://www.hellointerview.com/learn/courses/system-design">hellointerview.com</a> · Covers Layers 1, 3, 4, 5</div>
+      <p>Structured video course + guided practice + live mocks. Best for interview framing and design communication. Used throughout this plan for quizzes and practice.</p>
+    </div>
+    <div class="resource-card">
+      <h3>Public Postmortems</h3>
+      <div class="rc-meta"><a href="https://github.com/danluu/post-mortems">danluu/post-mortems</a> · Free · All Layers</div>
+      <p>Curated list of real incident reports from Cloudflare, GitHub, AWS, Google, and others. Read one per week.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated Dec 2026 · Based on DDIA, OSTEP, MIT 6.824, Google SRE, Hello Interview, and real incident reports.</p>
+  <p style="margin-top:0.5rem;">The plan assumes ~10 hours per week. Adjust pacing to your schedule — depth matters more than speed.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.week-header').forEach(header => {
+    header.addEventListener('click', () => {
+      header.parentElement.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
